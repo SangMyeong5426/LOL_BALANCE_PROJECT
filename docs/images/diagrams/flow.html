@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공개 데이터에서 조정 후보가 나오는 흐름</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; background: #F7F7F8; color: #111113; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1040px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #6B6B73; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; color: #111113; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">동작 방식 · LOL_BALANCE_PROJECT</p>
+    <h1>공개 데이터에서 조정 후보가 나오는 흐름</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flow-title flow-desc">
+        <title id="flow-title">공개 데이터에서 조정 후보가 나오는 흐름</title>
+        <desc id="flow-desc">u.gg·Riot API, Oracle&#x27;s Elixir에서 패치 × 챔피언 패널을 만들고, Data Dragon과 패치 노트로 만든 정답지를 붙인다. 검색이 닮은 사례를 찾아 예측에 넘기고, 예측이 너프 5·버프 5 후보를 근거·경고와 함께 낸다. 규칙과 판단은 LLM이 미리 만들어 저장소에 둔 텍스트다.</desc>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6B6B73"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5E4460"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2459D6"/></marker></defs>
+        <rect width="100%" height="100%" fill="#F7F7F8"/>
+        <path d="M 140,96 V 116 Q 140,124 148,124 H 212 Q 220,124 220,132 V 152" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 380,96 V 116 Q 380,124 372,124 H 308 Q 300,124 300,132 V 152" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 740,96 V 152" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 640,180 H 360" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 220,208 V 228 Q 220,236 212,236 H 148 Q 140,236 140,244 V 264" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 300,208 V 228 Q 300,236 308,236 H 492 Q 500,236 500,244 V 264" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 240,292 H 400" fill="none" stroke="#5E4460" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <path d="M 740,320 V 340 Q 740,348 732,348 H 568 Q 560,348 560,340 V 320" fill="none" stroke="#6B6B73" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <path d="M 500,320 V 376" fill="none" stroke="#5E4460" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <rect x="484.0" y="158" width="32" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="500" y="170" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">정답</text>
+        <rect x="288.0" y="270" width="64" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="320" y="282" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">닮은 사례</text>
+        <rect x="610.0" y="354" width="80" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="650" y="366" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">규칙 · 판단</text>
+        <rect x="40" y="40" width="200" height="56" rx="20" fill="#F7F7F8"/>
+        <rect x="40" y="40" width="200" height="56" rx="20" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="140.0" y="65.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">u.gg 아카이브 · Riot API</text>
+        <text x="140.0" y="83.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">솔랭 승률 · 픽률 · 밴율</text>
+        <rect x="280" y="40" width="200" height="56" rx="20" fill="#F7F7F8"/>
+        <rect x="280" y="40" width="200" height="56" rx="20" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="380.0" y="65.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Oracle&#x27;s Elixir</text>
+        <text x="380.0" y="83.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">프로 경기 픽 · 밴</text>
+        <rect x="640" y="40" width="200" height="56" rx="20" fill="#F7F7F8"/>
+        <rect x="640" y="40" width="200" height="56" rx="20" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="740.0" y="65.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Data Dragon · 패치 노트</text>
+        <text x="740.0" y="83.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">버전 diff · 공식 위키</text>
+        <rect x="160" y="152" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="160" y="152" width="200" height="56" rx="6" fill="rgba(17,17,19,0.03)" stroke="#111113" stroke-width="1"/>
+        <text x="260.0" y="177.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">패널</text>
+        <text x="260.0" y="195.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">패치 × 챔피언</text>
+        <rect x="640" y="152" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="640" y="152" width="200" height="56" rx="6" fill="rgba(17,17,19,0.03)" stroke="#111113" stroke-width="1"/>
+        <text x="740.0" y="177.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">정답지</text>
+        <text x="740.0" y="195.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">실제 조정 결과</text>
+        <rect x="40" y="264" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="40" y="264" width="200" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="140.0" y="289.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">검색</text>
+        <text x="140.0" y="307.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">사례 · 노트 · 수치</text>
+        <rect x="400" y="264" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="400" y="264" width="200" height="56" rx="6" fill="rgba(94,68,96,0.08)" stroke="#5E4460" stroke-width="1"/>
+        <text x="500.0" y="289.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">예측</text>
+        <text x="500.0" y="307.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">부스팅 + 사례 검색</text>
+        <rect x="640" y="264" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="640" y="264" width="200" height="56" rx="6" fill="rgba(17,17,19,0.03)" stroke="#111113" stroke-width="1"/>
+        <text x="740.0" y="289.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">LLM 산출물</text>
+        <text x="740.0" y="307.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">저장소에 둔 텍스트</text>
+        <rect x="400" y="376" width="200" height="56" rx="20" fill="#F7F7F8"/>
+        <rect x="400" y="376" width="200" height="56" rx="20" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="500.0" y="401.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">너프 5 · 버프 5</text>
+        <text x="500.0" y="419.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">근거 · 경고와 함께</text>
+        <line x1="40" y1="460" x2="920" y2="460" stroke="rgba(17,17,19,0.1)" stroke-width="0.8"/>
+        <rect x="40" y="480" width="28" height="16" rx="8" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="76" y="493" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">입력 · 결과</text>
+        <rect x="180" y="480" width="28" height="16" rx="3" fill="rgba(17,17,19,0.03)" stroke="#111113" stroke-width="1"/>
+        <text x="216" y="493" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">저장소에 두는 자료</text>
+        <rect x="360" y="480" width="28" height="16" rx="3" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="396" y="493" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">단계</text>
+        <rect x="452" y="480" width="28" height="16" rx="3" fill="rgba(94,68,96,0.08)" stroke="#5E4460" stroke-width="1"/>
+        <text x="488" y="493" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">점수를 내는 단계</text>
+        <line x1="620" y1="488" x2="648" y2="488" stroke="#6B6B73" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <text x="656" y="493" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">실행 때 LLM을 부르지 않음</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

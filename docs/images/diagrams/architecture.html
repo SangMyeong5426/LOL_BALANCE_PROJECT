@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>실행 구성</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; background: #F7F7F8; color: #111113; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1040px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #6B6B73; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; color: #111113; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">시스템 구성 · LOL_BALANCE_PROJECT</p>
+    <h1>실행 구성</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+        <title id="architecture-title">실행 구성</title>
+        <desc id="architecture-desc">공개 데이터를 수집 스크립트가 data/에 쌓고, src/lol_balance가 분석과 예측을 한다. make-site가 정적 API를 만들어 GitHub Pages 배포 페이지로 내보내고, 로컬 화면(Gradio, 7861)은 Ollama 로컬 모델로 해설을 쓴다. CLI는 predict, ask, run-* 스크립트다.</desc>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6B6B73"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5E4460"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2459D6"/></marker></defs>
+        <rect width="100%" height="100%" fill="#F7F7F8"/>
+        <path d="M 140,96 V 152" fill="none" stroke="#2459D6" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <path d="M 460,96 V 152" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 240,180 H 360" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 560,180 H 640" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 740,208 V 264" fill="none" stroke="#2459D6" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <path d="M 460,208 V 264" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 360,292 H 240" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="154.0" y="116" width="60" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="184" y="128" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">fetch-*</text>
+        <rect x="562.0" y="158" width="76" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="600" y="170" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">make-site</text>
+        <rect x="750.0" y="228" width="60" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="780" y="240" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Actions</text>
+        <rect x="284.0" y="270" width="32" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="300" y="282" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">해설</text>
+        <rect x="40" y="40" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="40" y="40" width="200" height="56" rx="6" fill="#FFFFFF" stroke="#2459D6" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="140.0" y="65.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">공개 데이터</text>
+        <text x="140.0" y="83.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">u.gg · Riot · DDragon</text>
+        <rect x="360" y="40" width="200" height="56" rx="20" fill="#F7F7F8"/>
+        <rect x="360" y="40" width="200" height="56" rx="20" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="460.0" y="65.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">CLI</text>
+        <text x="460.0" y="83.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">predict · ask · run-*</text>
+        <rect x="40" y="152" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="40" y="152" width="200" height="56" rx="6" fill="rgba(17,17,19,0.03)" stroke="#111113" stroke-width="1"/>
+        <text x="140.0" y="177.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">data/</text>
+        <text x="140.0" y="193.0" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">panel.sqlite</text>
+        <rect x="360" y="152" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="360" y="152" width="200" height="56" rx="6" fill="rgba(94,68,96,0.08)" stroke="#5E4460" stroke-width="1"/>
+        <text x="460.0" y="177.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">분석 · 예측</text>
+        <text x="460.0" y="193.0" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">src/lol_balance</text>
+        <rect x="640" y="152" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="640" y="152" width="200" height="56" rx="6" fill="rgba(17,17,19,0.03)" stroke="#111113" stroke-width="1"/>
+        <text x="740.0" y="177.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">정적 API</text>
+        <text x="740.0" y="193.0" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">docs/site/api/v1</text>
+        <rect x="640" y="264" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="640" y="264" width="200" height="56" rx="6" fill="#FFFFFF" stroke="#2459D6" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="740.0" y="289.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">배포 페이지</text>
+        <text x="740.0" y="307.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">GitHub Pages</text>
+        <rect x="360" y="264" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="360" y="264" width="200" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="460.0" y="289.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">로컬 화면</text>
+        <text x="460.0" y="307.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Gradio · 7861</text>
+        <rect x="40" y="264" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="40" y="264" width="200" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="140.0" y="289.0" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">로컬 모델</text>
+        <text x="140.0" y="307.0" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Ollama · 키 없음</text>
+        <line x1="40" y1="376" x2="920" y2="376" stroke="rgba(17,17,19,0.1)" stroke-width="0.8"/>
+        <rect x="40" y="396" width="28" height="16" rx="3" fill="#FFFFFF" stroke="#2459D6" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="76" y="409" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">외부 서비스</text>
+        <rect x="176" y="396" width="28" height="16" rx="8" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="212" y="409" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">사람이 쓰는 입구</text>
+        <rect x="344" y="396" width="28" height="16" rx="3" fill="rgba(17,17,19,0.03)" stroke="#111113" stroke-width="1"/>
+        <text x="380" y="409" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">파일</text>
+        <rect x="436" y="396" width="28" height="16" rx="3" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="472" y="409" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">로컬 실행</text>
+        <rect x="560" y="396" width="28" height="16" rx="3" fill="rgba(94,68,96,0.08)" stroke="#5E4460" stroke-width="1"/>
+        <text x="596" y="409" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">계산은 한 곳</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
