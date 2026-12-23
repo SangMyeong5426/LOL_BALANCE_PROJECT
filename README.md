@@ -122,7 +122,7 @@ Azir의 사례가 이 도구의 목적을 보여 준다. 승률이 173종 중 17
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 pre-commit install
-./scripts/check-all                 # 테스트 720개 · 검사 13개
+./scripts/check-all                 # 테스트 721개 · 검사 13개
 ```
 
 API 키는 필요하지 않다. clone 직후 `data/`는 비어 있고, 데이터가 필요한 검사는 건너뛴 것으로 기록하며 실패로 세지 않는다. 자료를 받아 패널을 만들고 예측하려면 차례로 실행한다.

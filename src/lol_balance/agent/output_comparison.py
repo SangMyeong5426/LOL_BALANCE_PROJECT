@@ -7,13 +7,13 @@
 from __future__ import annotations
 
 import argparse
-import fcntl
 import hashlib
 import json
 import os
+import sys
 import time
 from pathlib import Path
-from typing import Any, Literal
+from typing import IO, Any, Literal
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_core.utils.function_calling import convert_to_openai_tool
@@ -24,6 +24,11 @@ from lol_balance.agent.data import Corpus, available, load
 from lol_balance.agent.evaluate import dev_cases, score, task, variant_tools
 from lol_balance.agent.judge import chat_model
 from lol_balance.config import PROJECT_ROOT, load_settings
+
+if sys.platform == "win32":
+    import msvcrt
+else:
+    import fcntl
 
 ROOT = PROJECT_ROOT / "runs" / "direction-output-comparison"
 MODELS = {"local": "ollama:qwen3.5:9b", "openai": "openai:gpt-4.1-mini"}
@@ -330,6 +335,22 @@ def report(
     return "\n".join(out) + "\n"
 
 
+def _try_lock(handle: IO[str]) -> bool:
+    """다른 실행이 이미 잠갔으면 False. 파일을 닫거나 프로세스가 끝나면 풀린다.
+
+    `fcntl`은 Windows에 없어 import만으로 모듈 전체가 죽는다. 플랫폼별로 가른다.
+    """
+    try:
+        if sys.platform == "win32":
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except (BlockingIOError, PermissionError):
+        return False
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -348,9 +369,7 @@ def main(argv: list[str] | None = None) -> int:
     load_settings()
     ROOT.mkdir(parents=True, exist_ok=True)
     with (ROOT / "experiment.lock").open("a") as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+        if not _try_lock(lock):
             print("비교 실험이 이미 실행 중입니다.")
             return 1
         return _main(args)
