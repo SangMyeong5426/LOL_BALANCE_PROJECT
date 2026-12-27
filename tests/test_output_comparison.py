@@ -168,6 +168,20 @@ def test_main_missing_key_and_resume(
     assert len(calls) == 4
 
 
+def test_second_run_is_refused_while_the_lock_is_held(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(oc, "ROOT", tmp_path)
+    monkeypatch.setattr(oc, "load_settings", lambda: None)
+    with (tmp_path / "experiment.lock").open("a") as held:
+        assert oc._try_lock(held)
+        assert oc.main(["--score"]) == 1
+        assert "이미 실행 중" in capsys.readouterr().out
+    # 풀린 뒤에는 잠금을 지나 다음 단계(저장된 입력 확인)까지 간다
+    assert oc.main(["--score"]) == 1
+    assert "저장된 입력이 없습니다" in capsys.readouterr().out
+
+
 def test_the_spend_cap_is_not_written_as_an_error_row(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
